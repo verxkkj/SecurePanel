@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Cadastro - SecurePanel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="main.js" defer></script>
+</head>
+
+<body>
+    <div id="page-loader" class="page-loader"></div>
+
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div class="brand" role="button" onclick="goHome()">
+                <img src="assets/logo.png" alt="SecurePanel" class="logo-img">
+            </div>
+            <nav class="topnav">
+                <a href="login.html">Login</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="auth-page">
+        <div class="auth-card">
+            <h2>Cadastro</h2>
+
+            <form id="registerForm" class="auth-form">
+                <label class="input-label">Nome</label>
+                <input id="regName" name="name" type="text" required class="input-field" />
+
+                <label class="input-label">E-mail</label>
+                <input id="regEmail" name="email" type="email" required class="input-field" />
+
+                <label class="input-label">Senha</label>
+                <input id="regPassword" name="password" type="password" minlength="6" required class="input-field" />
+
+                <button type="submit" class="btn btn-primary btn-full">Cadastrar</button>
+
+                <div id="registerSpinner" class="spinner hidden" aria-hidden="true"></div>
+            </form>
+
+            <p class="small">Já tem conta? <a href="login.html">Entrar</a></p>
+        </div>
+    </main>
+</body>
+
+</html>

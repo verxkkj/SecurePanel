@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Login - SecurePanel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="main.js" defer></script>
+</head>
+
+<body>
+    <div id="page-loader" class="page-loader"></div>
+
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div class="brand" role="button" onclick="goHome()">
+                <img src="assets/logo.png" alt="SecurePanel" class="logo-img">
+            </div>
+            <nav class="topnav">
+                <a href="register.html">Cadastro</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="auth-page">
+        <div class="auth-card">
+            <h2>Login</h2>
+
+            <form id="loginForm" class="auth-form">
+                <label class="input-label">E-mail</label>
+                <input id="loginEmail" name="email" type="email" required class="input-field" />
+
+                <label class="input-label">Senha</label>
+                <input id="loginPassword" name="password" type="password" required class="input-field" />
+
+                <button type="submit" class="btn btn-primary btn-full">Entrar</button>
+
+                <div id="loginSpinner" class="spinner hidden" aria-hidden="true"></div>
+            </form>
+
+            <p class="small">Ainda não tem conta? <a href="register.html">Cadastre-se</a></p>
+        </div>
+    </main>
+</body>
+
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Dashboard - SecurePanel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="main.js" defer></script>
+</head>
+
+<body>
+    <div id="page-loader" class="page-loader"></div>
+
+
+    <header class="topbar app-topbar">
+        <div class="topbar-inner">
+            <div class="brand">
+                <img src="assets/logo.png" alt="SecurePanel" class="logo-img">
+            </div>
+            <nav class="topnav">
+                <button id="logoutBtn" class="btn-ghost">Sair</button>
+            </nav>
+        </div>
+    </header>
+
+    <div class="app-shell">
+        <aside class="sidebar" id="appSidebar">
+            <div class="sidebar-top">
+                <h3>SecurePanel</h3>
+            </div>
+            <ul class="sidebar-menu">
+                <li><button data-view="home" class="side-link active">Dashboard</button></li>
+                <li><button data-view="company" class="side-link">Cadastrar Empresa</button></li>
+                <li><button data-view="questionnaire" class="side-link">Questionário</button></li>
+                <li><button data-view="reports" class="side-link">Relatórios</button></li>
+                <li class="divider"></li>
+                <li><button data-view="profile" class="side-link">Perfil</button></li>
+                <li><button data-view="settings" class="side-link">Configurações</button></li>
+            </ul>
+        </aside>
+
+        <main class="app-content">
+            <section id="view-home" class="view active">
+                <h1>Visão Geral</h1>
+                <div class="cards-grid">
+                    <div class="card">
+                        <h3>Empresas</h3>
+                        <p id="card-companies-count">0</p>
+                    </div>
+                    <div class="card">
+                        <h3>Questionários</h3>
+                        <p id="card-questionnaires-count">0</p>
+                    </div>
+                    <div class="card">
+                        <h3>Risco Médio</h3>
+                        <p id="card-risk">—</p>
+                    </div>
+                </div>
+
+                <div class="quick-actions">
+                    <button class="btn" data-action="open" data-target="company">Cadastrar Empresa</button>
+                    <button class="btn" data-action="open" data-target="questionnaire">Fazer Questionário</button>
+                    <button class="btn" data-action="open" data-target="reports">Ver Relatórios</button>
+                </div>
+            </section>
+
+            <section id="view-company" class="view">
+                <h1>Cadastrar Empresa</h1>
+                <form id="companyForm" class="panel-form">
+                    <label>Nome da Empresa</label>
+                    <input id="companyName" required>
+                    <label>Seu nome</label>
+                    <input id="companyOwner">
+                    <label>E-mail para contato</label>
+                    <input id="companyEmail" type="email">
+                    <button type="submit" class="btn btn-primary">Salvar Empresa</button>
+                    <div id="companySpinner" class="spinner hidden"></div>
+                </form>
+
+                <div class="company-list" id="companyList"> </div>
+            </section>
+
+            <section id="view-questionnaire" class="view">
+                <h1>Questionário de Segurança</h1>
+                <p class="muted">Selecione a empresa antes de responder (no canto esquerdo ou abaixo).</p>
+
+                <div class="q-top">
+                    <label>Empresa</label>
+                    <select id="qCompanySelect"></select>
+                </div>
+
+                <form id="questionnaireForm" class="panel-form">
+                    <label>1. Possui política de senhas documentada?</label>
+                    <select id="q1" required>
+                        <option value="">--</option>
+                        <option value="yes">Sim</option>
+                        <option value="no">Não</option>
+                    </select>
+
+                    <label>2. Realiza backups regulares?</label>
+                    <select id="q2" required>
+                        <option value="">--</option>
+                        <option value="yes">Sim</option>
+                        <option value="no">Não</option>
+                    </select>
+
+                    <label>3. Usa autenticação multifator em contas críticas?</label>
+                    <select id="q3" required>
+                        <option value="">--</option>
+                        <option value="yes">Sim</option>
+                        <option value="no">Não</option>
+                    </select>
+
+                    <button type="submit" class="btn btn-primary">Enviar Questionário</button>
+                    <div id="questionnaireSpinner" class="spinner hidden"></div>
+                </form>
+            </section>
+
+            <section id="view-reports" class="view">
+                <h1>Relatórios</h1>
+                <div id="reportsContainer">
+                </div>
+            </section>
+
+            <section id="view-profile" class="view">
+                <h1>Perfil</h1>
+                <p>Informações do usuário.</p>
+            </section>
+
+            <section id="view-settings" class="view">
+                <h1>Configurações</h1>
+                <p>Preferências e configurações.</p>
+            </section>
+
+        </main>
+    </div>
+</body>
+
+</html>
